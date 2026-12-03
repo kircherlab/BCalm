@@ -2,7 +2,7 @@
 \title{BCalm News}
 \encoding{UTF-8}
 
-\section{Version 0.100.2 (2026-12-XX)}{
+\section{Version 0.100.2 (2026-12-03)}{
   \itemize{
     \item Corrected the package version in \code{DESCRIPTION}, which still
     reported 0.99.0 for the 0.100.x releases. No code changes.
