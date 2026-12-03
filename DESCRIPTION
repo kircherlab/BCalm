@@ -1,5 +1,5 @@
 Package: BCalm
-Version: 0.99.0
+Version: 0.100.2
 Title: Barcode Analysis Using Linear Models
 Description: Tools for data management, count preprocessing, and differential analysis in massively parallel reporter assays (MPRA).
 Authors@R: c(

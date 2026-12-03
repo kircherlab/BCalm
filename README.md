@@ -71,7 +71,6 @@ After this you can open the built vignette by `vignette('BCalm')` (Alternatively
 
 You can either follow the prepared vignette directly in the editor of your choice (`vignettes/BCalm.Rmd`) or scroll through it by opening it in your browser (`inst/doc//BCalm.html`).
 
-
 ### How to cite: 
 Keukeleire, P., Rosen, J.D., Göbel-Knapp, A. et al. Using individual barcodes to increase quantification power of massively parallel reporter assays. BMC Bioinformatics 26, 52 (2025). https://doi.org/10.1186/s12859-025-06065-9
 

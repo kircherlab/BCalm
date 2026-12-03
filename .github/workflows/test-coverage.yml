@@ -18,12 +18,23 @@ jobs:
         with:
           extra-packages: any::covr
       - name: Test coverage
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          FORK_PULL_REQUEST: >-
+            ${{ github.event_name == 'pull_request' &&
+                github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
-          covr::codecov(
+          coverage <- covr::package_coverage(
             quiet = FALSE,
             clean = FALSE,
             install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
           )
+          if (nzchar(Sys.getenv("CODECOV_TOKEN")) || Sys.getenv("FORK_PULL_REQUEST") == "true") {
+            covr::codecov(coverage = coverage, quiet = FALSE)
+          } else {
+            print(coverage)
+            message("Codecov upload skipped: CODECOV_TOKEN is not available.")
+          }
         shell: Rscript {0}
       - name: Show testthat output
         if: always()
